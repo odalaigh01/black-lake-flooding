@@ -1,0 +1,182 @@
+:root {
+    --bg-color: #0d1117;
+    --sidebar-bg: rgba(13, 17, 23, 0.7);
+    --accent-color: #00d2ff;
+    --danger-color: #ff4d4d;
+    --success-color: #00c853;
+    --text-primary: #ffffff;
+    --text-secondary: #8b949e;
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+}
+
+#viewDiv {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 0;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 380px;
+    bottom: 20px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    z-index: 10;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    transition: all 0.3s ease;
+}
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #fff, var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 8px 0 0 0;
+}
+
+/* Control Section */
+.control-section {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 1px solid var(--glass-border);
+}
+
+.label-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.label-group span {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.value-display {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent-color);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent-color);
+    cursor: pointer;
+}
+
+/* Stats Section */
+.stats-section {
+    flex-grow: 1;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.stat-sub {
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.impacted {
+    color: var(--danger-color);
+}
+
+.safe {
+    color: var(--success-color);
+}
+
+/* Legend */
+.legend {
+    margin-top: auto;
+    font-size: 0.8rem;
+    display: flex;
+    gap: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* Chart Container Placeholder */
+#chartDiv {
+    height: 100px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ArcGIS Customizations */
+.esri-ui {
+    top: 20px !important;
+    left: 20px !important;
+}
+
+.esri-zoom {
+    border-radius: 10px !important;
+    overflow: hidden;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
+}

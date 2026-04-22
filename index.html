@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Lake Flood Impact Dashboard</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ArcGIS Maps SDK -->
+    <link rel="stylesheet" href="https://js.arcgis.com/4.30/esri/themes/dark/main.css">
+    <script src="https://js.arcgis.com/4.30/"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="viewDiv"></div>
+
+    <div class="sidebar">
+        <div class="header">
+            <h1>Black Lake Flood Impact</h1>
+            <p>Real-time structural risk assessment for northern Michigan's inland waters.</p>
+        </div>
+
+        <div class="control-section">
+            <div class="label-group">
+                <span>Flood Rise (Feet)</span>
+                <span class="value-display" id="riseValue">3.0</span>
+            </div>
+            <input type="range" id="levelSlider" min="0" max="10" step="0.5" value="3.0">
+            <div class="label-group" style="margin-top: 10px; opacity: 0.7;">
+                <span style="font-size: 0.7rem;">Normal: 610.5 ft</span>
+                <span style="font-size: 0.7rem;" id="totalElevationLabel">Target: 613.5 ft</span>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <span class="stat-label">Impacted Buildings</span>
+                <span class="stat-number impacted" id="impactCount">--</span>
+                <span class="stat-sub">Structures with water in foundation</span>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="dot" style="background: var(--danger-color);"></div>
+                <span>Impacted</span>
+            </div>
+            <div class="legend-item">
+                <div class="dot" style="background: var(--success-color);"></div>
+                <span>Safe</span>
+            </div>
+            <div class="legend-item">
+                <div class="dot" style="background: var(--accent-color); opacity: 0.5;"></div>
+                <span>Flood Extent</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
