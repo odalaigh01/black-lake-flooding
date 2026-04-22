@@ -19,7 +19,8 @@
 <body>
     <div id="viewDiv"></div>
 
-    <div class="sidebar">
+    <div class="sidebar" id="sidebar">
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle panel"></button>
         <div class="header">
             <h1>Black Lake Flood Impact</h1>
             <p>Real-time structural risk assessment for northern Michigan's inland waters.</p>
@@ -62,5 +63,24 @@
     </div>
 
     <script src="main.js"></script>
+    <script>
+        // Mobile bottom-sheet toggle
+        const sidebar = document.getElementById('sidebar');
+        const toggle  = document.getElementById('sidebarToggle');
+        toggle.addEventListener('click', () => {
+            sidebar.classList.toggle('expanded');
+        });
+
+        // Remove right padding on mobile so map fills viewport
+        if (window.matchMedia('(max-width: 768px)').matches) {
+            const checkView = setInterval(() => {
+                const viewDiv = document.getElementById('viewDiv');
+                if (viewDiv && viewDiv.__view) {
+                    viewDiv.__view.padding = { right: 0 };
+                    clearInterval(checkView);
+                }
+            }, 500);
+        }
+    </script>
 </body>
 </html>
