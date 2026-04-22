@@ -24,12 +24,14 @@ require([
     // ── 1. Map & View ──────────────────────────────────────────────────────────
     const map = new Map({ basemap: "dark-gray-vector" });
 
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
     const view = new MapView({
         container: "viewDiv",
         map: map,
         center: BLACK_LAKE_CENTER,
         zoom: 13,
-        padding: { right: 400 }
+        padding: isMobile ? { right: 0 } : { right: 400 }
     });
 
     // ── 2. Layers ──────────────────────────────────────────────────────────────
