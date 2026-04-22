@@ -180,3 +180,101 @@ input[type="range"] {
     border: none !important;
     box-shadow: 0 4px 15px rgba(0,0,0,0.3) !important;
 }
+
+/* ── Mobile Toggle Button ───────────────────────────────────────────────── */
+.sidebar-toggle {
+    display: none;
+}
+
+/* ── Mobile Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+    /* Sidebar becomes a bottom sheet */
+    .sidebar {
+        top: auto;
+        right: 0;
+        left: 0;
+        bottom: 0;
+        width: auto;
+        max-height: 55vh;
+        border-radius: 24px 24px 0 0;
+        padding: 14px 20px 24px;
+        transform: translateY(calc(100% - 72px));
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar.expanded {
+        transform: translateY(0);
+    }
+
+    /* Grab handle */
+    .sidebar-toggle {
+        display: block;
+        width: 40px;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.3);
+        border: none;
+        border-radius: 3px;
+        margin: 0 auto 12px;
+        cursor: pointer;
+        padding: 0;
+        transition: background 0.2s ease;
+    }
+
+    .sidebar-toggle:active {
+        background: var(--accent-color);
+    }
+
+    /* Compact header */
+    .header {
+        margin-bottom: 16px;
+    }
+
+    .header h1 {
+        font-size: 1.15rem;
+    }
+
+    .header p {
+        font-size: 0.75rem;
+        margin-top: 4px;
+    }
+
+    /* Compact controls */
+    .control-section {
+        padding: 14px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+    }
+
+    .label-group {
+        margin-bottom: 10px;
+    }
+
+    .value-display {
+        font-size: 1.4rem;
+    }
+
+    /* Compact stats */
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .stat-card {
+        margin-bottom: 12px;
+    }
+
+    /* Legend wraps horizontally */
+    .legend {
+        margin-top: 12px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* ArcGIS zoom controls — keep clear of bottom sheet peek */
+    .esri-ui {
+        top: 10px !important;
+        left: 10px !important;
+    }
+}
